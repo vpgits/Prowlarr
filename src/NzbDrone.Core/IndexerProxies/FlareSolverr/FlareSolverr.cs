@@ -20,14 +20,21 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 {
     public class FlareSolverr : HttpIndexerProxyBase<FlareSolverrSettings>
     {
+        // FlareSolverr solves one challenge at a time in practice. Letting several
+        // indexers call it together makes its browser instances time out, so solves
+        // are serialized here and later requests reuse the cached identity.
+        private static readonly object SolveLock = new();
+
         private readonly IHttpProxySettingsProvider _proxySettingsProvider;
         private readonly ICached<string> _cache;
+        private readonly ICached<IReadOnlyCollection<Cookie>> _cookies;
 
         public FlareSolverr(IHttpProxySettingsProvider proxySettingsProvider, IProwlarrCloudRequestBuilder cloudRequestBuilder, IHttpClient httpClient, Logger logger, ILocalizationService localizationService, ICacheManager cacheManager)
             : base(cloudRequestBuilder, httpClient, logger, localizationService)
         {
             _proxySettingsProvider = proxySettingsProvider;
             _cache = cacheManager.GetCache<string>(typeof(string), "UserAgent");
+            _cookies = cacheManager.GetCache<IReadOnlyCollection<Cookie>>(typeof(Cookie), "Cookie");
         }
 
         public override string Name => "FlareSolverr";
@@ -37,10 +44,21 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
             //Try original request first, ignore errors, detect CF in post response
             request.SuppressHttpError = true;
 
-            //Inject UA if not present
-            if (_cache.Find(request.Url.Host).IsNotNullOrWhiteSpace() && request.Headers.UserAgent.IsNullOrWhiteSpace())
+            // Reuse the browser identity and cookies that solved this host, so a later
+            // request does not have to be solved again.
+            var cachedUserAgent = _cache.Find(request.Url.Host);
+            if (cachedUserAgent.IsNotNullOrWhiteSpace())
             {
-                request.Headers.UserAgent = _cache.Find(request.Url.Host);
+                request.Headers.UserAgent = cachedUserAgent;
+            }
+
+            var cachedCookies = _cookies.Find(request.Url.Host);
+            if (cachedCookies != null)
+            {
+                foreach (var cookie in cachedCookies)
+                {
+                    request.Cookies[cookie.Name] = cookie.Value;
+                }
             }
 
             return request;
@@ -54,6 +72,14 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
                 return response;
             }
 
+            lock (SolveLock)
+            {
+                return Solve(response);
+            }
+        }
+
+        private HttpResponse Solve(HttpResponse response)
+        {
             var flaresolverrResponse = _httpClient.Execute(GenerateFlareSolverrRequest(response.Request));
 
             if (flaresolverrResponse.StatusCode != HttpStatusCode.OK && flaresolverrResponse.StatusCode != HttpStatusCode.InternalServerError)
@@ -70,8 +96,26 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 
             var newRequest = response.Request;
 
-            //Cache the user-agent so we can inject it in next request to avoid re-solve
+            //Cache the user-agent and cookies so the next request avoids a re-solve
             _cache.Set(response.Request.Url.Host, result.Solution.UserAgent);
+            _cookies.Set(response.Request.Url.Host, result.Solution.Cookies);
+
+            // FlareSolverr already holds the page it solved. Re-requesting the site with
+            // the solved user-agent and cookies is the step Cloudflare blocks for some
+            // indexers, so return the solved page itself and fall back to the re-request
+            // only when the solver returned no body.
+            if (result.Solution.Response.IsNotNullOrWhiteSpace())
+            {
+                _logger.Debug("Returning the FlareSolverr-solved response for {0}", response.Request.Url);
+
+                var headers = new HttpHeader();
+                headers.ContentType = result.Solution.Headers?.ContentType.IsNotNullOrWhiteSpace() == true
+                    ? result.Solution.Headers.ContentType
+                    : "text/html";
+
+                return new HttpResponse(response.Request, headers, new CookieCollection(), result.Solution.Response);
+            }
+
             newRequest.Headers.UserAgent = result.Solution.UserAgent;
 
             InjectCookies(newRequest, result);
