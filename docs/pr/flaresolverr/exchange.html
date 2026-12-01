@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FlareSolverr exchange</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f5f5f5; }
+    body { display: block; }
+    svg { display: block; width: 1000px; height: 600px; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1000 600" width="1000" height="600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flare-seq-title flare-seq-desc">
+    <title id="flare-seq-title">FlareSolverr exchange</title>
+    <desc id="flare-seq-desc">Sequence: Prowlarr is challenged, FlareSolverr solves and returns the page, the replay is answered 403, and the solved page is used as a fallback.</desc>
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+      </pattern>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+    </defs>
+
+    <rect width="100%" height="100%" fill="#f5f5f5"/>
+    <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+    <text x="40" y="24" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.18em">SEQUENCE · FLARESOLVERR</text>
+    <text x="40" y="48" fill="#2d3142" font-size="19" font-family="'Instrument Serif', serif">One search, from challenge to solved page</text>
+
+    <!-- Lifelines -->
+    <line x1="220" y1="104" x2="220" y2="560" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="520" y1="104" x2="520" y2="560" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="820" y1="104" x2="820" y2="560" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Activation bars -->
+    <rect x="216" y="150" width="8" height="350" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+    <rect x="516" y="214" width="8" height="96" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+
+    <!-- Messages -->
+    <line x1="228" y1="150" x2="812" y2="150" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+    <rect x="464" y="136" width="120" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="524" y="145" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GET /BROWSE</text>
+
+    <line x1="812" y1="182" x2="228" y2="182" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <rect x="478" y="188" width="92" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="524" y="197" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">403 CHALLENGE</text>
+
+    <line x1="228" y1="214" x2="512" y2="214" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <rect x="306" y="200" width="128" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="370" y="209" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">POST /V1 · SOLVE</text>
+
+    <line x1="528" y1="246" x2="812" y2="246" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <rect x="608" y="232" width="124" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="670" y="241" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BROWSER FETCH</text>
+
+    <line x1="812" y1="278" x2="528" y2="278" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <rect x="618" y="284" width="104" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="670" y="293" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">200 · SOLVED</text>
+
+    <line x1="512" y1="310" x2="228" y2="310" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <rect x="290" y="316" width="160" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="370" y="325" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PAGE + COOKIES + UA</text>
+
+    <line x1="228" y1="342" x2="812" y2="342" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <rect x="448" y="328" width="152" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="524" y="337" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REPLAY · SOLVED UA</text>
+
+    <!-- opt fragment -->
+    <rect x="120" y="368" width="820" height="152" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <rect x="120" y="368" width="44" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+    <text x="142" y="380" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">OPT</text>
+    <text x="132" y="402" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[replay 403/503]</text>
+
+    <line x1="812" y1="424" x2="228" y2="424" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <rect x="486" y="430" width="76" height="12" rx="2" fill="#f5f5f5"/>
+    <text x="524" y="439" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">403</text>
+
+    <path d="M 224,466 H 264 V 498 H 224" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+    <text x="282" y="486" fill="#bf4520" font-size="9" font-family="'Geist', sans-serif">parse the solved page instead</text>
+
+    <text x="120" y="548" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Otherwise the replay response is returned unchanged.</text>
+
+    <!-- Actors -->
+    <rect x="140" y="64" width="160" height="40" rx="6" fill="#f5f5f5"/>
+    <rect x="140" y="64" width="160" height="40" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+    <text x="220" y="82" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Prowlarr</text>
+    <text x="220" y="96" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">IndexerHttpClient</text>
+
+    <rect x="440" y="64" width="160" height="40" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+    <text x="520" y="82" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FlareSolverr</text>
+    <text x="520" y="96" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">POST /v1</text>
+
+    <rect x="740" y="64" width="160" height="40" rx="6" fill="#f5f5f5"/>
+    <rect x="740" y="64" width="160" height="40" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+    <text x="820" y="82" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Indexer</text>
+    <text x="820" y="96" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">origin · Cloudflare</text>
+  </svg>
+</body>
+</html>
